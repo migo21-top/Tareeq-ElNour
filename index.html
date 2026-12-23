@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طريق النور</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="home-screen" class="screen active">
+    <header class="main-header">
+      <div class="main-header-brand">
+        <h1>✝ طريق النور</h1>
+        <p class="subtitle">مكتبة روحية وقراءات يومية</p>
+      </div>
+      <button class="home-theme-btn" type="button" onclick="toggleDarkMode(); updateSettingsUI()" aria-label="الوضع الليلي">🌙</button>
+    </header>
+
+    <main class="home-content">
+      <h2 class="home-title">الرئيسية</h2>
+
+      <section class="home-daily-card" aria-label="آية اليوم">
+        <div class="home-daily-label">آية اليوم</div>
+        <div id="home-daily-text" class="home-daily-text"></div>
+        <div id="home-daily-ref" class="home-daily-ref"></div>
+        <div class="home-daily-actions">
+          <button type="button" class="home-action-btn" onclick="saveHomeDailyVerse()">☆ حفظ</button>
+          <button type="button" class="home-action-btn" onclick="shareHomeDailyVerse()">↗ مشاركة</button>
+        </div>
+      </section>
+
+      <h2 class="home-section-title">الأقسام</h2>
+
+    <div class="menu-grid">
+      <div class="menu-card featured-card" onclick="openBibleMenu()">
+        <div class="icon">📖</div>
+        <h3>الكتاب المقدس</h3>
+        <p>العهد القديم والجديد</p>
+      </div>
+
+      <div class="menu-card featured-card prayer-home-card" onclick="openAgpeya()">
+        <div class="icon">🙏</div>
+        <h3>الأجبية</h3>
+        <p>صلوات الساعات</p>
+      </div>
+
+
+
+
+
+      <div class="menu-card daily-service-card" onclick="openKholagy()">
+        <div class="icon">⛪</div>
+        <h3>الخولاجي المقدس</h3>
+        <p>الأعياد والمناسبات والصلوات الكنسية</p>
+      </div>
+
+      <div class="menu-card" onclick="showDailyVerse()">
+        <div class="icon">🌞</div>
+        <h3>آية اليوم</h3>
+        <p>كلمة تشجعك</p>
+      </div>
+
+      <div class="menu-card" onclick="showFavorites()">
+        <div class="icon">❤️</div>
+        <h3>المفضلة</h3>
+        <p>آياتك المحفوظة</p>
+      </div>
+
+      <div class="menu-card" onclick="showSearch()">
+        <div class="icon">🔍</div>
+        <h3>بحث</h3>
+        <p>ابحث في الكتاب</p>
+      </div>
+
+      <div class="menu-card" onclick="showReadingPlan()">
+        <div class="icon">📅</div>
+        <h3>خطة القراءة</h3>
+        <p>إقرأ في سنة</p>
+      </div>
+
+      <div class="menu-card" onclick="showSettings()">
+        <div class="icon">⚙️</div>
+        <h3>الإعدادات والتواصل</h3>
+        <p>الإعدادات وواتساب</p>
+      </div>
+    </div>
+
+    <footer class="migo-footer">القائمة الرئيسية صنع بواسطة <strong>ميجو</strong></footer>
+    </main>
+
+    <nav class="home-bottom-nav" aria-label="التنقل الرئيسي">
+      <button type="button" class="home-nav-item active" aria-current="page" onclick="goHome()"><span aria-hidden="true">⌂</span><small>الرئيسية</small></button>
+      <button type="button" class="home-nav-item" onclick="openBibleMenu()"><span aria-hidden="true">📖</span><small>الكتاب</small></button>
+      <button type="button" class="home-nav-item" onclick="openKholagy()"><span aria-hidden="true">⛪</span><small>الخولاجي</small></button>
+      <button type="button" class="home-nav-item" onclick="openAgpeya()"><span aria-hidden="true">🙏</span><small>الأجبية</small></button>
+      <button type="button" class="home-nav-item" onclick="showFavorites()"><span aria-hidden="true">⭐</span><small>المفضلة</small></button>
+    </nav>
+  </div>
+
+
+  <div id="bible-menu-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2>الكتاب المقدس 📖</h2>
+      <span></span>
+    </header>
+    <div class="menu-grid inner-menu-grid">
+      <div class="menu-card" onclick="openTestament('old')">
+        <div class="icon">📜</div>
+        <h3>العهد القديم</h3>
+        <p>39 سفر</p>
+      </div>
+      <div class="menu-card" onclick="openTestament('new')">
+        <div class="icon">✝️</div>
+        <h3>العهد الجديد</h3>
+        <p>27 سفر</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="kholagy-menu-screen" class="screen">
+    <header class="top-bar">
+      <button type="button" onclick="openKholagy()">→</button>
+      <h2>الخولاجي المقدس ✝️</h2>
+      <span></span>
+    </header>
+    <div class="menu-grid inner-menu-grid">
+      <div class="menu-card" onclick="openFeasts()"><div class="icon">✝️</div><h3>الأعياد والمناسبات</h3><p>اختيار المناسبة الكنسية</p></div>
+      <div class="menu-card" onclick="openKatameros()"><div class="icon">📜</div><h3>القطمارس</h3><p>قراءات الكنيسة اليومية</p></div>
+      <div class="menu-card" onclick="openSynaxarium()"><div class="icon">🕊️</div><h3>السنكسار</h3><p>تذكارات وسير القديسين</p></div>
+      <div class="menu-card" onclick="openLiturgy('gregorian')"><div class="icon">⛪</div><h3>القداس الغريغوري</h3><p>صلوات القداس الإلهي</p></div>
+      <div class="menu-card" onclick="openLiturgy('basilian')"><div class="icon">✝️</div><h3>القداس الباسيلي</h3><p>صلوات القداس الإلهي</p></div>
+    </div>
+  </div>
+
+  <div id="katameros-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="openKholagy()">→</button>
+      <h2>القطمارس اليوم 📜</h2>
+      <span></span>
+    </header>
+    <div class="daily-content">
+      <div class="content-font-toolbar" aria-label="حجم خط القطمارس">
+        <span>حجم الخط</span>
+        <button type="button" onclick="changeReadingFontSize(-1)" aria-label="تصغير الخط">A−</button>
+        <button type="button" onclick="changeReadingFontSize(1)" aria-label="تكبير الخط">A+</button>
+      </div>
+      <div id="katameros-date" class="daily-date"></div>
+      <div id="katameros-content" class="daily-reading-list">
+        <div class="loading-card">جاري تحميل قراءات اليوم من الإنترنت…</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="synaxarium-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="openKholagy()">→</button>
+      <h2>السنكسار اليومي 🕊️</h2>
+      <span></span>
+    </header>
+    <div class="daily-content">
+      <div class="content-font-toolbar" aria-label="حجم خط السنكسار">
+        <span>حجم الخط</span>
+        <button type="button" onclick="changeReadingFontSize(-1)" aria-label="تصغير الخط">A−</button>
+        <button type="button" onclick="changeReadingFontSize(1)" aria-label="تكبير الخط">A+</button>
+      </div>
+      <div id="synaxarium-date" class="daily-date"></div>
+      <div id="synaxarium-content" class="synaxarium-content">
+        <div class="loading-card">جاري تحميل سنكسار اليوم من الإنترنت…</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="liturgy-screen" class="screen">
+    <header class="top-bar">
+      <button type="button" onclick="openKholagy()">→</button>
+      <h2 id="liturgy-title">القداس الإلهي</h2>
+      <span></span>
+    </header>
+    <div class="daily-content">
+      <div id="liturgy-content" class="daily-reading-list">
+        <div class="loading-card">لم يُضف نص هذا القداس إلى المشروع بعد. أضف نسخة موثوقة أو مرخّصة من الخولاجي الخاص به لعرض الصلوات كاملة.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="feasts-screen" class="screen">
+    <header class="top-bar">
+      <button type="button" onclick="openKholagy()">→</button>
+      <h2>الخولاجي المقدس ✝️</h2>
+      <span></span>
+    </header>
+    <div class="daily-content">
+      <section class="feasts-explorer">
+        <div class="feasts-intro"><span class="feasts-intro-icon">✝</span><div><strong>الأعياد والمناسبات الكنسية</strong><small>اختر المناسبة لعرض محتواها داخل الخولاجي المقدس</small></div><span id="feasts-count" class="feasts-count"></span></div>
+        <div id="feasts-list" class="feasts-list" aria-label="اختيار العيد"></div>
+      </section>
+      <div id="feasts-content" class="selected-psalm-view feasts-reading">
+        <div class="loading-card">اختر عيدًا أو مناسبة لعرض محتواها.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="agpeya-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2>الأجبية 🙏</h2>
+      <span></span>
+    </header>
+    <div class="agpeya-container">
+      <p class="agpeya-intro">صلوات الساعات اليومية</p>
+      <div id="agpeya-list" class="agpeya-list"></div>
+    </div>
+  </div>
+
+  <div id="prayer-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="openAgpeya()">→</button>
+      <h2 id="prayer-title">صلاة باكر</h2>
+      <span></span>
+    </header>
+    <div class="content-font-toolbar prayer-font-toolbar" aria-label="حجم خط الأجبية">
+      <span>حجم الخط</span>
+      <button type="button" onclick="changeReadingFontSize(-1)" aria-label="تصغير الخط">A−</button>
+      <button type="button" onclick="changeReadingFontSize(1)" aria-label="تكبير الخط">A+</button>
+    </div>
+    <div id="prayer-content" class="prayer-content"></div>
+  </div>
+
+  <div id="books-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2 id="books-title">العهد الجديد</h2>
+      <span></span>
+    </header>
+    <div id="books-list" class="books-list"></div>
+  </div>
+
+  <div id="chapters-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="backToBooks()">→</button>
+      <h2 id="chapters-title">إنجيل يوحنا</h2>
+      <span></span>
+    </header>
+    <div id="chapters-grid" class="chapters-grid"></div>
+  </div>
+
+  <div id="reading-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="backToChapters()">→</button>
+      <h2 id="reading-title">يوحنا 3</h2>
+      <button onclick="toggleFavorite()" id="fav-btn">🤍</button>
+    </header>
+
+    <div class="reading-controls">
+      <button onclick="changeFontSize(-1)">A-</button>
+      <button onclick="toggleDarkMode()" id="theme-btn">🌙</button>
+      <button onclick="speakVerses()" id="speak-btn">🔊</button>
+      <button onclick="changeFontSize(1)">A+</button>
+    </div>
+
+    <div id="audio-progress-bar" class="audio-progress-bar">
+      <div class="audio-info">
+        <span id="audio-time-current">0:00</span>
+        <span id="audio-status">اضغط 🔊 لبدء القراءة</span>
+        <span id="audio-time-total">0:00</span>
+      </div>
+      <div class="audio-track" id="audio-track">
+        <div class="audio-fill" id="audio-fill"></div>
+        <div class="audio-thumb" id="audio-thumb"></div>
+      </div>
+    </div>
+
+    <div id="verses-container" class="verses-container"></div>
+  </div>
+
+  <div id="daily-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2>آية اليوم</h2>
+      <span></span>
+    </header>
+    <div class="daily-verse-card">
+      <div class="sun-icon">🌞</div>
+      <p id="daily-text" class="daily-text"></p>
+      <p id="daily-ref" class="daily-ref"></p>
+      <small class="daily-cycle-note">آية جديدة كل يوم — دورة 700 يوم</small>
+      <button class="share-btn" onclick="shareVerse()">📤 مشاركة</button>
+    </div>
+  </div>
+
+  <div id="favorites-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2>المفضلة ❤️</h2>
+      <span></span>
+    </header>
+    <div id="favorites-list" class="favorites-list"></div>
+  </div>
+
+  <div id="search-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2>البحث 🔍</h2>
+      <span></span>
+    </header>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="ابحث بكلمة..." oninput="performSearch()">
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+
+  <div id="settings-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2>الإعدادات والتواصل ⚙️</h2>
+      <span></span>
+    </header>
+
+    <div class="settings-container">
+      <section class="settings-card">
+        <h3>إعدادات العرض</h3>
+        <div class="setting-row">
+          <div>
+            <strong>الوضع الليلي</strong>
+            <p>تبديل مظهر التطبيق</p>
+          </div>
+          <button class="setting-action" onclick="toggleDarkMode(); updateSettingsUI()" id="settings-theme-btn">🌙</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>حجم الخط</strong>
+            <p id="settings-font-size">100%</p>
+          </div>
+          <div class="font-actions">
+            <button class="setting-action" onclick="changeFontSize(-1)" aria-label="تصغير الخط">A−</button>
+            <button class="setting-action" onclick="changeFontSize(1)" aria-label="تكبير الخط">A+</button>
+          </div>
+        </div>
+        <div class="font-scale-setting">
+          <label for="font-scale-slider">حجم الخط من 10% إلى 200%</label>
+          <input id="font-scale-slider" type="range" min="10" max="200" step="5" value="100" oninput="setFontScale(this.value)">
+          <div class="font-scale-hints"><span>10%</span><span>100%</span><span>200%</span></div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>نوع الخط</strong>
+            <p>اختر الخط الأنسب للقراءة</p>
+          </div>
+          <select id="font-family-picker" class="font-family-picker" onchange="setAppFontFamily(this.value)" aria-label="نوع الخط">
+            <option value="Cairo">القاهرة — واضح ومناسب للواجهة</option>
+            <option value="Amiri">الأميري — مناسب للنصوص الطويلة</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>حجم مربعات الأيقونات</strong>
+            <p id="settings-tile-size">100%</p>
+          </div>
+          <div class="font-actions">
+            <button class="setting-action" onclick="changeTileSize(-1); updateSettingsUI()" aria-label="تصغير المربعات">−</button>
+            <button class="setting-action" onclick="changeTileSize(1); updateSettingsUI()" aria-label="تكبير المربعات">+</button>
+          </div>
+        </div>
+        <div class="icon-scale-setting">
+          <label for="tile-scale-slider">تحكم في حجم مربعات الأيقونات من 75% إلى 115%</label>
+          <input id="tile-scale-slider" type="range" min="75" max="115" step="1" value="100" oninput="setTileScale(this.value)">
+          <div class="font-scale-hints"><span>75%</span><span>100%</span><span>115%</span></div>
+        </div>
+      </section>
+
+      <section class="contact-card">
+        <div class="contact-icon">💬</div>
+        <h3>التواصل مع ميجو</h3>
+        <p>للتواصل والاستفسارات يمكنك مراسلتنا عبر واتساب.</p>
+        <a class="whatsapp-btn" href="https://wa.me/201221902098" target="_blank" rel="noopener noreferrer">
+          💚 تواصل عبر واتساب
+        </a>
+        <div class="contact-number">+20 122 190 2098</div>
+      </section>
+
+      <div class="settings-footer">صنع بواسطة <strong>ميجو</strong> ✨</div>
+    </div>
+  </div>
+
+  <div id="plan-screen" class="screen">
+    <header class="top-bar">
+      <button onclick="goHome()">→</button>
+      <h2>خطة القراءة 📅</h2>
+      <span></span>
+    </header>
+    <div class="plan-container">
+      <p>اقرأ الكتاب المقدس في سنة واحدة</p>
+      <div id="plan-list" class="plan-list"></div>
+    </div>
+  </div>
+
+  <div id="hymns-screen" class="screen">
+    <header class="top-bar">
+      <button type="button" onclick="goHome()">→</button>
+      <h2>الألحان والذكسولوجيات 🎶</h2>
+      <span></span>
+    </header>
+    <div class="hymns-container">
+      <p class="hymns-intro">أضف النصوص واحفظها على جهازك. لكل ذكسولوجية خانات للمقدمة والنص والخاتمة، ويمكنك تعديلها في أي وقت.</p>
+      <div class="hymns-category-grid">
+        <button type="button" class="hymn-category-btn" onclick="selectHymnCategory('naqoos')">🔔 أرباع الناقوس</button>
+        <button type="button" class="hymn-category-btn" onclick="selectHymnCategory('adam')">📜 آدم</button>
+        <button type="button" class="hymn-category-btn" onclick="selectHymnCategory('atos')">📜 أطس</button>
+        <button type="button" class="hymn-category-btn" onclick="selectHymnCategory('doxologies')">✝️ الذكسولوجيات</button>
+      </div>
+      <div id="hymns-active-title" class="hymns-active-title">اختر قسمًا للبدء</div>
+      <div id="hymns-list"></div>
+      <button id="add-hymn-btn" class="add-hymn-btn" type="button" onclick="addHymnEntry()" hidden>＋ إضافة نص جديد</button>
+      <p class="hymns-storage-note">💾 تُحفظ التعديلات محليًا على هذا الجهاز والمتصفح.</p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="agpeya_text.js"></script>
+  <script src="katameros_code_texts.js"></script>
+  <script src="liturgy_content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

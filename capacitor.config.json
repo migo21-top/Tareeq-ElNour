@@ -1,0 +1,6 @@
+{
+  "appId": "com.tareeqelnour.app",
+  "appName": "طريق النور",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
